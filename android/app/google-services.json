@@ -12,7 +12,20 @@
           "package_name": "com.example.smart_budget"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "364011867792-7dsgthmq12jvoth4ggg81c7rr7jpq5ma.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.smart_budget",
+            "certificate_hash": "28607a2fd4f76de597792fe5cd3f35cfceaf7aef"
+          }
+        },
+        {
+          "client_id": "364011867792-52ag9efnauhfdic5vt5csfr2jc8a7bdm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCH-e8MJKVta-ytFhUShVOWjyMWTYoFUaA"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "364011867792-52ag9efnauhfdic5vt5csfr2jc8a7bdm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "364011867792-1l6ru2vqom2nqqitissrfus70snv7ft4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartBudget"
+              }
+            }
+          ]
         }
       }
     }
