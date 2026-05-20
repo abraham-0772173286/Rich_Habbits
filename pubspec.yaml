@@ -1,5 +1,5 @@
 name: smart_budget
-description: "A new Flutter project."
+description: "RichHabbits - A smart budget and financial tracking app."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -42,8 +42,10 @@ dependencies:
   intl: ^0.19.0
   shared_preferences: ^2.3.2
   firebase_messaging: ^15.2.10
-  flutter_local_notifications: ^17.2.3
+  flutter_local_notifications: 17.2.4
   google_sign_in: ^6.2.1
+  url_launcher: ^6.3.2
+  flutter_svg: ^2.3.0
 
 dev_dependencies:
   flutter_test:
@@ -68,9 +70,9 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    - assets/images/app_logo.png
+    - assets/images/icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

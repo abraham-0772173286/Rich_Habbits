@@ -170,12 +170,17 @@ class _BudgetCardState extends State<_BudgetCard> {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  kCategoryIcons[widget.category],
-                  color: iconColor,
-                  size: 15,
-                ),
-                const SizedBox(width: 6),
+                kCategoryAssetIcons.containsKey(widget.category)
+                    ? Image.asset(
+                        kCategoryAssetIcons[widget.category]!,
+                        width: 20,
+                        height: 20,
+                      )
+                    : Text(
+                        kCategoryEmojis[widget.category] ?? '💰',
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     widget.category,

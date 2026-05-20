@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:smart_budget/main.dart';
+import 'package:smart_budget/screens/onboarding_screen.dart';
 
 void main() {
   testWidgets('Onboarding screen renders branding text', (WidgetTester tester) async {
@@ -16,7 +17,7 @@ void main() {
       const MaterialApp(home: OnboardingScreen()),
     );
 
-    expect(find.text('SpendDifferent'), findsOneWidget);
+    expect(find.text('RichHabbits'), findsOneWidget);
     expect(find.text('Get started'), findsOneWidget);
   });
 }

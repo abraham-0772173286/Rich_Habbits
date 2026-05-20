@@ -1,4 +1,4 @@
-# SpendDifferent (Smart Budget)
+# RichHabbits (Smart Budget)
 
 Flutter + Firebase budgeting app to track income, expenses, savings progress,
 and budget alerts with push notifications.

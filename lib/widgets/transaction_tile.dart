@@ -27,7 +27,7 @@ class TransactionTile extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: kLine.withValues(alpha: 0.7))),
+        border: Border(bottom: BorderSide(color: kLine.withOpacity(0.7))),
       ),
       child: ListTile(
         onTap: () => _openEditSheet(context),
@@ -39,10 +39,17 @@ class TransactionTile extends StatelessWidget {
             color: iconBg,
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(
-            kCategoryIcons[cat] ?? Icons.wallet_rounded,
-            color: iconColor,
-            size: 18,
+          child: Center(
+            child: kCategoryAssetIcons.containsKey(cat)
+                ? Image.asset(
+                    kCategoryAssetIcons[cat]!,
+                    width: 24,
+                    height: 24,
+                  )
+                : Text(
+                    kCategoryEmojis[cat] ?? '💰',
+                    style: const TextStyle(fontSize: 18),
+                  ),
           ),
         ),
         title: Text(
@@ -55,7 +62,7 @@ class TransactionTile extends StatelessWidget {
             fontSize: 11,
             color: Theme.of(
               context,
-            ).colorScheme.onSurface.withValues(alpha: 0.5),
+            ).colorScheme.onSurface.withOpacity(0.5),
           ),
         ),
         trailing: Row(

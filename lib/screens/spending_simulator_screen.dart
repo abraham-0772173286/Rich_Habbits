@@ -56,7 +56,7 @@ class _SpendingSimulatorScreenState extends State<SpendingSimulatorScreen> {
             decoration: BoxDecoration(
               color: risk.bgColor,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: risk.color.withValues(alpha: 0.4)),
+              border: Border.all(color: risk.color.withOpacity(0.4)),
             ),
             child: Row(
               children: <Widget>[
@@ -126,7 +126,7 @@ class _SpendingSimulatorScreenState extends State<SpendingSimulatorScreen> {
                       value: burnRate / 100,
                       minHeight: 10,
                       color: risk.color,
-                      backgroundColor: risk.color.withValues(alpha: 0.12),
+                      backgroundColor: risk.color.withOpacity(0.12),
                     ),
                   ),
                 ],
@@ -356,8 +356,8 @@ class _SpendingSimulatorScreenState extends State<SpendingSimulatorScreen> {
             data: SliderTheme.of(context).copyWith(
               activeTrackColor: kTeal,
               thumbColor: kNavyCard,
-              inactiveTrackColor: kTeal.withValues(alpha: 0.15),
-              overlayColor: kTeal.withValues(alpha: 0.1),
+              inactiveTrackColor: kTeal.withOpacity(0.15),
+              overlayColor: kTeal.withOpacity(0.1),
             ),
             child: Slider(
               value: value.clamp(min, max),
@@ -383,9 +383,9 @@ class _SpendingSimulatorScreenState extends State<SpendingSimulatorScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.1),
+          color: color.withOpacity(0.1),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: color.withValues(alpha: 0.3)),
+          border: Border.all(color: color.withOpacity(0.3)),
         ),
         child: Column(
           children: <Widget>[

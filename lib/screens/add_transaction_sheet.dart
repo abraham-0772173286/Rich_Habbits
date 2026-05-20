@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../theme/app_theme.dart';
 import '../theme/utils.dart';
+import '../services/alert_service.dart';
 
 class AddTransactionSheet extends StatefulWidget {
   const AddTransactionSheet({
@@ -89,8 +90,10 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
             .doc(widget.userId)
             .collection('transactions')
             .doc(widget.transactionId);
+    
+    final double amountValue = double.parse(_amount.text.trim());
     final Map<String, dynamic> payload = <String, dynamic>{
-      'amount': double.parse(_amount.text.trim()),
+      'amount': amountValue,
       'type': _type,
       'category': _category,
       'place': _place.text.trim(),
@@ -106,6 +109,12 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
         'createdAt': FieldValue.serverTimestamp(),
       });
     }
+
+    // Trigger local budget check to send immediate notification
+    if (_type == 'expense') {
+      AlertService.instance.checkBudgetAlerts(widget.userId, _category, amountValue);
+    }
+
     if (!mounted) return;
     Navigator.of(context).pop();
   }
@@ -139,7 +148,7 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
                   decoration: BoxDecoration(
                     color: Theme.of(
                       context,
-                    ).colorScheme.onSurface.withValues(alpha: 0.2),
+                    ).colorScheme.onSurface.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -224,7 +233,16 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          Icon(kCategoryIcons[cat], color: fg, size: 14),
+                          kCategoryAssetIcons.containsKey(cat)
+                              ? Image.asset(
+                                  kCategoryAssetIcons[cat]!,
+                                  width: 20,
+                                  height: 20,
+                                )
+                              : Text(
+                                  kCategoryEmojis[cat] ?? '💰',
+                                  style: const TextStyle(fontSize: 14),
+                                ),
                           const SizedBox(width: 5),
                           Flexible(
                             child: Text(
@@ -282,7 +300,7 @@ class _AddTransactionSheetState extends State<AddTransactionSheet> {
                     border: Border.all(
                       color: Theme.of(
                         context,
-                      ).colorScheme.outline.withValues(alpha: 0.4),
+                      ).colorScheme.outline.withOpacity(0.4),
                     ),
                     borderRadius: BorderRadius.circular(14),
                   ),

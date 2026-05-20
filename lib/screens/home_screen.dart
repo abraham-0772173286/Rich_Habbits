@@ -7,6 +7,7 @@ import '../widgets/transaction_tile.dart';
 import 'add_transaction_sheet.dart';
 import 'all_transactions_screen.dart';
 import 'spending_simulator_screen.dart';
+import 'notifications_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({required this.userId, super.key});
@@ -14,6 +15,8 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: FirebaseFirestore.instance
           .collection('users')
@@ -80,26 +83,64 @@ class HomeScreen extends StatelessWidget {
             return ListView(
               padding: const EdgeInsets.fromLTRB(22, 34, 22, 100),
               children: <Widget>[
-                Text(
-                  '$greeting ${name?.split(' ').first ?? ''} 👋',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  'Your money, sorted.',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyLarge?.copyWith(color: const Color(0xFFE1D7BB)),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '$greeting ${name?.split(' ').first ?? ''} 👋',
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                              color: isDark ? kBrightBlue : kDeepBlue,
+                              fontWeight: FontWeight.w900,
+                              fontSize: 26,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Your money, sorted.',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodyLarge?.copyWith(
+                              color: isDark ? Colors.white70 : Colors.black54,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => NotificationsScreen(userId: userId))
+                      ),
+                      icon: Image.asset(
+                        'assets/images/icons/notification2.gif',
+                        width: 28,
+                        height: 28,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 20),
                 Container(
                   padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
-                    color: kNavyCard,
+                    gradient: const LinearGradient(
+                      colors: kBlueGradient,
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
                     borderRadius: BorderRadius.circular(24),
+                    boxShadow: [
+                      BoxShadow(
+                        color: kDeepBlue.withOpacity(0.3),
+                        blurRadius: 15,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,8 +148,9 @@ class HomeScreen extends StatelessWidget {
                       const Text(
                         'Total balance',
                         style: TextStyle(
-                          color: Color(0x99FFFFFF),
+                          color: Colors.white70,
                           fontSize: 13,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -117,8 +159,8 @@ class HomeScreen extends StatelessWidget {
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 34,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -0.5,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -1.0,
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -128,7 +170,7 @@ class HomeScreen extends StatelessWidget {
                             child: _balancePill(
                               'Income',
                               formatCurrency(totalIncome),
-                              kTealLight,
+                              Colors.white,
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -136,15 +178,7 @@ class HomeScreen extends StatelessWidget {
                             child: _balancePill(
                               'Spent',
                               formatCurrency(totalSpent),
-                              const Color(0xFFF09595),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: _balancePill(
-                              'Saved',
-                              formatCurrency(saved),
-                              const Color(0xFF8EB5FF),
+                              Colors.white.withOpacity(0.8),
                             ),
                           ),
                         ],
@@ -159,7 +193,8 @@ class HomeScreen extends StatelessWidget {
                     Text(
                       'Quick actions',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? kBrightBlue : kDeepBlue,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -167,28 +202,28 @@ class HomeScreen extends StatelessWidget {
                       children: <Widget>[
                         _quickChip(
                           context: context,
-                          icon: Icons.receipt_long_outlined,
+                          iconWidget: Image.asset('assets/images/icons/Expenses.png', width: 30, height: 30),
                           label: 'Expense',
-                          color: const Color(0xFFFBEAF0),
-                          iconColor: const Color(0xFF993556),
+                          color: isDark ? kNavyCard : Colors.white,
+                          iconColor: isDark ? Colors.white : kDeepBlue,
                           onTap: () => _openAdd(context),
                         ),
                         const SizedBox(width: 8),
                         _quickChip(
                           context: context,
-                          icon: Icons.payments_outlined,
+                          iconWidget: Image.asset('assets/images/icons/income3.gif', width: 30, height: 30),
                           label: 'Income',
-                          color: const Color(0xFFEAF3DE),
-                          iconColor: const Color(0xFF3B6D11),
+                          color: isDark ? kNavyCard : Colors.white,
+                          iconColor: isDark ? Colors.white : kDeepBlue,
                           onTap: () => _openAdd(context),
                         ),
                         const SizedBox(width: 8),
                         _quickChip(
                           context: context,
-                          icon: Icons.bar_chart_outlined,
+                          iconWidget: Image.asset('assets/images/icons/coach1.gif', width: 30, height: 30),
                           label: 'Coach',
-                          color: const Color(0xFFE6F1FB),
-                          iconColor: const Color(0xFF185FA5),
+                          color: isDark ? kNavyCard : Colors.white,
+                          iconColor: isDark ? Colors.white : kDeepBlue,
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (_) => SpendingSimulatorScreen(
@@ -207,14 +242,15 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 25),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     Text(
-                      'Recent transactions',
+                      'Recent activity',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? kBrightBlue : kDeepBlue,
                       ),
                     ),
                     TextButton(
@@ -223,11 +259,10 @@ class HomeScreen extends StatelessWidget {
                           builder: (_) => AllTransactionsScreen(userId: userId),
                         ),
                       ),
-                      child: Text('${recentSnapshots.length} items'),
+                      child: Text('See all', style: TextStyle(color: kBrightBlue, fontWeight: FontWeight.bold)),
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
                 if (recentSnapshots.isEmpty)
                   Card(
                     child: Padding(
@@ -240,7 +275,7 @@ class HomeScreen extends StatelessWidget {
                               size: 40,
                               color: Theme.of(
                                 context,
-                              ).colorScheme.onSurface.withValues(alpha: 0.3),
+                              ).colorScheme.onSurface.withOpacity(0.3),
                             ),
                             const SizedBox(height: 8),
                             const Text(
@@ -277,25 +312,25 @@ class HomeScreen extends StatelessWidget {
 
   Widget _balancePill(String label, String value, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.07),
-        borderRadius: BorderRadius.circular(12),
+        color: Colors.white.withOpacity(0.15),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
             label,
-            style: const TextStyle(color: Color(0x80FFFFFF), fontSize: 10),
+            style: const TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 3),
           Text(
             value,
             style: TextStyle(
               color: color,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
             ),
           ),
         ],
@@ -305,7 +340,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _quickChip({
     required BuildContext context,
-    required IconData icon,
+    required Widget iconWidget,
     required String label,
     required Color color,
     required Color iconColor,
@@ -313,23 +348,30 @@ class HomeScreen extends StatelessWidget {
   }) {
     return Expanded(
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
           decoration: BoxDecoration(
             color: color,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
           child: Column(
             children: <Widget>[
-              Icon(icon, size: 18, color: iconColor),
-              const SizedBox(height: 5),
+              iconWidget,
+              const SizedBox(height: 6),
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
                   color: iconColor,
                 ),
               ),

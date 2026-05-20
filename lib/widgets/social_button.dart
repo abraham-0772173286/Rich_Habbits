@@ -7,7 +7,7 @@ class SocialButton extends StatelessWidget {
     required this.onTap,
     super.key,
   });
-  final IconData icon;
+  final Widget icon;
   final String label;
   final VoidCallback onTap;
 
@@ -19,7 +19,7 @@ class SocialButton extends StatelessWidget {
       height: 50,
       child: OutlinedButton.icon(
         onPressed: onTap,
-        icon: Icon(icon, size: 22),
+        icon: icon,
         label: Text(label),
         style: OutlinedButton.styleFrom(
           shape: RoundedRectangleBorder(

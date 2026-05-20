@@ -32,12 +32,14 @@ class NotificationService {
             AndroidFlutterLocalNotificationsPlugin
           >()
           ?.createNotificationChannel(channel);
+          
       await _localNotifications.initialize(
         const InitializationSettings(
           android: AndroidInitializationSettings('@mipmap/ic_launcher'),
           iOS: DarwinInitializationSettings(),
         ),
       );
+
       FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
         final RemoteNotification? notification = message.notification;
         if (notification == null) return;
